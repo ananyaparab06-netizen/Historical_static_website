@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ancient Civilizations of India</title>
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/reflection.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ================= Navigation Bar ================= -->
+  <nav class="navbar fade-up"> 
+    <div class="nav-logo">
+      <a href="index.html" class="logo-link">
+        <img src="images/Logo.png" alt="Logo">
+      </a>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dwarka.html">Dwarka</a></li>
+      <li><a href="mohenjo-daro.html">Mohenjo-Daro</a></li>
+      <li><a href="lothal.html">Lothal</a></li>
+      <li><a href="takshahshila.html">Takshashila</a></li>
+      <li><a href="nalanda.html">Nalanda</a></li>
+      <li><a href="hampi.html">Vijayanagar</a></li>
+      <li><a href="reflection.html" class="active">Reflection</a></li>
+    </ul>
+
+    <div class="search-box" id="searchBox">
+    <input type="text" id="searchInput" placeholder="Search civilization...">
+    <button id="searchToggle">
+      <svg class="search-icon" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"/>
+        <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+      </svg>
+    </button>
+  </div>
+  </nav>
+
+<section class="civilization-section fade-up parchment-section">
+
+  <div class="section-header">
+    <h2>
+        <span class="line"></span>
+            Explore the Ancient Civilizations
+        <span class="line"></span>
+    </h2>
+  </div>
+
+  <div class="civilization-layout">
+
+    <!-- LEFT TEXT -->
+    <div class="civilization-text fade-up fade-delay-1">
+      <h3>Akhand Bharat</h3>
+      <p>
+        Akhand Bharat reflects the sacred civilizational landscape of the Indian subcontinent: a region bound together by Sanatana Dharma, sacred rivers, pilgrimage traditions, and shared spiritual heritage.
+        From the wisdom of the Vedas and Upanishads to the temple cities and ancient centers of learning, this land nurtured a continuous cultural and philosophical tradition. <br>
+        Beyond changing political borders, it was dharma, epics, and sacred geography that sustained its unity across centuries.
+      </p>
+    </div>
+
+    <!-- RIGHT MAP -->
+    <div class="map-wrapper fade-up fade-delay-1">
+
+      <img src="images/reflection/map.png"
+           alt="Akhand Bharat Map"
+           class="map-image">
+
+      <!-- MARKERS -->
+      <div class="marker" style="top:44%; left:23%;"
+           data-title="Dwarka"
+           data-img="images/reflection/dwarka.png"
+           data-link="dwarka.html"></div>
+
+      <div class="marker" style="top:41%; left:27%;"
+           data-title="Mohenjo-daro"
+           data-img="images/reflection/mohenjo-daro.png"
+           data-link="mohenjo-daro.html"></div>
+
+      <div class="marker" style="top:49%; left:30%;"
+           data-title="Lothal"
+           data-img="images/reflection/lothal.png"
+           data-link="lothal.html"></div>
+
+      <div class="marker" style="top:27%; left:25%;"
+           data-title="Takshashila"
+           data-img="images/reflection/takshashila.png"
+           data-link="takshashila.html"></div>
+
+      <div class="marker" style="top:34%; left:56%;"
+           data-title="Nalanda"
+           data-img="images/reflection/nalanda.png"
+           data-link="nalanda.html"></div>
+
+      <div class="marker" style="top:65%; left:40%;"
+           data-title="Hampi"
+           data-img="images/reflection/hampi.png"
+           data-link="hampi.html"></div>
+
+      <!-- TOOLTIP -->
+      <div id="tooltip" class="tooltip">
+        <img id="tooltip-img" src="">
+        <h4 id="tooltip-title"></h4>
+        <div class="btn-group">
+          <a id="glimpse-btn" class="btn outline" href="#">Glimpse</a>
+          <a id="explore-btn" class="btn outline" href="#">Explore</a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+  const markers = document.querySelectorAll(".marker");
+  const tooltip = document.getElementById("tooltip");
+  const tooltipImg = document.getElementById("tooltip-img");
+  const tooltipTitle = document.getElementById("tooltip-title");
+  const exploreBtn = document.getElementById("explore-btn");
+  const glimpseBtn = document.getElementById("glimpse-btn");
+  const mapWrapper = document.querySelector(".map-wrapper");
+
+  let hideTimeout;
+
+  markers.forEach(marker => {
+
+    marker.addEventListener("mouseenter", () => {
+
+      clearTimeout(hideTimeout);
+
+      const markerRect = marker.getBoundingClientRect();
+      const wrapperRect = mapWrapper.getBoundingClientRect();
+
+      // Horizontal center
+      let leftPosition =
+        markerRect.left - wrapperRect.left + markerRect.width / 2;
+
+      // Always above
+      let topPosition =
+        markerRect.top - wrapperRect.top;
+
+      tooltip.style.left = leftPosition + "px";
+      tooltip.style.top = topPosition - 15 + "px";
+      tooltip.style.transform = "translate(-50%, -100%)";
+      tooltip.style.transformOrigin = "bottom center";
+
+      // Dynamic content
+      tooltipImg.src = marker.dataset.img;
+      tooltipTitle.textContent = marker.dataset.title;
+      exploreBtn.href = marker.dataset.link;
+
+      glimpseBtn.href =
+        "#preview-" +
+        marker.dataset.title.toLowerCase().replace(/\s+/g, "-");
+
+      tooltip.classList.add("show");
+      tooltip.style.pointerEvents = "auto";
+
+      // 🔥 Prevent horizontal overflow
+      const tooltipRect = tooltip.getBoundingClientRect();
+
+      if (tooltipRect.left < wrapperRect.left) {
+        tooltip.style.left = "20px";
+        tooltip.style.transform = "translate(0%, -100%)";
+      }
+
+      if (tooltipRect.right > wrapperRect.right) {
+        tooltip.style.left =
+          wrapperRect.width - tooltip.offsetWidth - 20 + "px";
+        tooltip.style.transform = "translate(0%, -100%)";
+      }
+    });
+
+    marker.addEventListener("mouseleave", () => {
+      hideTimeout = setTimeout(() => {
+        if (!tooltip.matches(":hover")) {
+          tooltip.classList.remove("show");
+          tooltip.style.pointerEvents = "none";
+        }
+      }, 150);
+    });
+
+  });
+
+  tooltip.addEventListener("mouseleave", () => {
+    tooltip.classList.remove("show");
+    tooltip.style.pointerEvents = "none";
+  });
+</script>
+
+<section class="glimpse-section fade-up">
+
+  <!-- SECTION TITLE (Outside Cards) -->
+  <div class="section-header">
+    <h2>
+      <span class="line"></span>
+      Glimpses of the Ancient Civilizations
+      <span class="line"></span>
+    </h2>
+  </div>
+
+  <div class="glimpse-wrapper">
+
+    <!-- DWARKA CARD -->
+    <div id="preview-dwarka" class="glimpse-card" data-civilization="dwarka">
+
+      <div class="glimpse-inner">
+
+        <div class="glimpse-text">
+          <h3>Dwarka</h3>
+          <div class="gold-divider"></div>
+          <p class="phase-text"></p>
+
+          <div class="phase-controls">
+            <button class="phase-btn prev">‹</button>
+            <span class="phase-indicator">Phase 1 / 3</span>
+            <button class="phase-btn next">›</button>
+          </div>
+        </div>
+
+        <div class="glimpse-image">
+          <img src="" alt="Dwarka">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MOHENJO-DARO CARD -->
+    <div id="preview-mohenjo-daro"
+         class="glimpse-card reverse"
+         data-civilization="mohenjo">
+
+      <div class="glimpse-inner">
+
+        <div class="glimpse-text">
+          <h3>Mohenjo-daro</h3>
+          <div class="gold-divider"></div>
+          <p class="phase-text"></p>
+
+          <div class="phase-controls">
+            <button class="phase-btn prev">‹</button>
+            <span class="phase-indicator">Phase 1 / 3</span>
+            <button class="phase-btn next">›</button>
+          </div>
+        </div>
+
+        <div class="glimpse-image">
+          <img src="" alt="Mohenjo-daro">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- LOTHAL CARD -->
+    <div id="preview-lothal"
+         class="glimpse-card"
+         data-civilization="lothal">
+
+      <div class="glimpse-inner">
+
+        <div class="glimpse-text">
+          <h3>Lothal</h3>
+          <div class="gold-divider"></div>
+          <p class="phase-text"></p>
+
+          <div class="phase-controls">
+            <button class="phase-btn prev">‹</button>
+            <span class="phase-indicator">Phase 1 / 3</span>
+            <button class="phase-btn next">›</button>
+          </div>
+        </div>
+
+        <div class="glimpse-image">
+          <img src="" alt="Lothal">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Takshashila CARD -->
+    <div id="preview-takshashila"
+         class="glimpse-card reverse"
+         data-civilization="takshashila">
+
+      <div class="glimpse-inner">
+
+        <div class="glimpse-text">
+          <h3>Takshashila</h3>
+          <div class="gold-divider"></div>
+          <p class="phase-text"></p>
+
+          <div class="phase-controls">
+            <button class="phase-btn prev">‹</button>
+            <span class="phase-indicator">Phase 1 / 3</span>
+            <button class="phase-btn next">›</button>
+          </div>
+        </div>
+
+        <div class="glimpse-image">
+          <img src="" alt="takshashila">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Nalanda CARD -->
+    <div id="preview-nalanda"
+         class="glimpse-card"
+         data-civilization="nalanda">
+
+      <div class="glimpse-inner">
+
+        <div class="glimpse-text">
+          <h3>Nalanda</h3>
+          <div class="gold-divider"></div>
+          <p class="phase-text"></p>
+
+          <div class="phase-controls">
+            <button class="phase-btn prev">‹</button>
+            <span class="phase-indicator">Phase 1 / 3</span>
+            <button class="phase-btn next">›</button>
+          </div>
+        </div>
+
+        <div class="glimpse-image">
+          <img src="" alt="Nalanda">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Hampi CARD -->
+    <div id="preview-hampi"
+         class="glimpse-card reverse"
+         data-civilization="hampi">
+
+      <div class="glimpse-inner">
+
+        <div class="glimpse-text">
+          <h3>Vijayanagar Empire</h3>
+          <div class="gold-divider"></div>
+          <p class="phase-text"></p>
+
+          <div class="phase-controls">
+            <button class="phase-btn prev">‹</button>
+            <span class="phase-indicator">Phase 1 / 3</span>
+            <button class="phase-btn next">›</button>
+          </div>
+        </div>
+
+        <div class="glimpse-image">
+          <img src="" alt="Vijayanagar">
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+const civilizationData = {
+  dwarka: [
+    { img: "images/reflection/dwarka phase 1.png",
+      text: "In the heart of Mathura, Lord Krishna brought an end to Kansa's oppressive rule. The act was not merely a victory in combat, but the restoration of dharma and moral order. From this turning point would emerge the vision of Dwarka: a kingdom rooted in wisdom and righteous governance." },
+    { img: "images/reflection/dwarka phase 2.png",
+      text: "From the shores of the western sea arose Dwarka: a city of luminous temples and ordered streets. Under Lord Krishna's wise and steadfast rule, it flourished as a realm guided by dharma, prosperity, and maritime brilliance. What began in struggle now stood as a radiant kingdom of harmony and strength." },
+    { img: "images/reflection/dwarka phase 3.png",
+      text: "In the passage of time, the sea slowly reclaimed the radiant city of Dwarka. Temples that once shimmered beneath the sun came to rest beneath silent waters, their stories carried by the tides. Yet Dwarka did not fade into oblivion, it endured in scripture, devotion, and the living memory of a people who refused to forget." }
+  ],
+
+  mohenjo: [
+    { img: "images/reflection/mohenjo-daro phase 1.png",
+      text: "Along the fertile plains of the Indus, Mohenjo-daro emerged as a remarkable example of early urban brilliance. Carefully planned streets, well-built homes, and the iconic Great Bath reflected a society that valued order, hygiene, and civic harmony. Long before many ancient capitals rose elsewhere, this city stood as a testament to disciplined design and collective ingenuity." },
+    { img: "images/reflection/mohenjo-daro phase 2.png",
+      text: "The true brilliance of Mohenjo-daro lay not only in its form, but in its function. Advanced drainage systems, standardized brickwork, and thoughtfully aligned streets reflected a society committed to collective welfare and urban harmony. It was a city designed not merely to stand, but to sustain." },
+    { img: "images/reflection/mohenjo-daro phase 3.png",
+      text: "Today, only weathered brick walls and silent reservoirs remain where a vibrant city once thrived. The streets that echoed with daily life now rest beneath open skies, their order still visible in enduring lines of stone. In these quiet ruins, Mohenjo-daro whispers of a forgotten brilliance that time could fade, but not erase." }
+  ],
+
+  lothal: [
+    { img: "images/reflection/lothal phase 1.png",
+      text: "Along the tidal waters of the western coast, Lothal rose as a vibrant maritime hub. Its carefully constructed dockyard welcomed ships laden with goods, linking distant lands through trade and exchange. In its bustling harbor and ordered warehouses, the spirit of enterprise and innovation shaped a thriving port city." },
+    { img: "images/reflection/lothal phase 2.png",
+      text: "At the heart of Lothal stood its remarkable dockyard: a carefully engineered basin designed to harness the rhythms of tide and trade. Constructed with precision and foresight, it enabled ships to anchor securely while safeguarding the city from flooding. In its structured channels and fortified embankments, Lothal revealed a mastery of maritime engineering far ahead of its time." },
+    { img: "images/reflection/lothal phase 3.png",
+      text: "From the earth emerged beads of carnelian, finely crafted seals, terracotta figurines, and tools shaped with care. These artifacts reveal a society skilled in craftsmanship and deeply engaged in far-reaching trade. Though the harbor fell silent, the objects it left behind continue to testify to Lothal’s culture of precision, exchange, and creative excellence." }
+  ],
+
+  takshashila: [
+    { img: "images/reflection/takshashila phase 1.png",
+      text: "In the fertile lands of Gandhara, Takshashila rose as one of the earliest centers of organized learning. Scholars and students gathered from distant regions to study philosophy, governance, medicine, and sacred texts. Long before formal universities took shape elsewhere, this city became a beacon of intellectual pursuit." },
+    { img: "images/reflection/takshashila phase 2.png",
+      text: "Within its courtyards and shaded assemblies, rigorous debate and disciplined study shaped generations of thinkers. Masters of diverse traditions taught subjects ranging from statecraft and astronomy to grammar and surgery. Takshashila thrived not merely as a place of instruction, but as a living dialogue of ideas." },
+    { img: "images/reflection/takshashila phase 3.png",
+      text: "Though invasions and the passage of time altered its physical form, the intellectual spirit of Takshashila endured. Its legacy lived on through the scholars it nurtured and the traditions it influenced across the subcontinent. In memory and manuscript, Takshashila remains a symbol of early academic brilliance." }
+  ],
+
+  nalanda: [
+    { img: "images/reflection/nalanda phase 1.png",
+      text: "In the fertile plains of Magadha, Nalanda rose as a vast residential university unlike any before it. Monasteries, lecture halls, and towering libraries formed a disciplined environment devoted to knowledge and contemplation. Supported by enlightened rulers, it quickly became a beacon of organized scholarship across the subcontinent." },
+    { img: "images/reflection/nalanda phase 2.png",
+      text: "Students and scholars journeyed from China, Korea, Tibet, and Southeast Asia to study within its revered walls. Philosophy, logic, medicine, mathematics, and Buddhist thought were debated with rigor and depth. Nalanda flourished as a living center of dialogue, where ideas crossed borders long before nations did." },
+    { img: "images/reflection/nalanda phase 3.png",
+      text: "Though invasion brought destruction to its grand libraries and monasteries, Nalanda’s intellectual spirit did not vanish. Its teachings survived through manuscripts carried across Asia and through traditions preserved by devoted scholars. Even in ruin, Nalanda remains a symbol of disciplined inquiry and civilizational brilliance." }
+  ],
+
+  hampi: [
+    { img: "images/reflection/hampi phase 1.png",
+      text: "Along the banks of the Tungabhadra, amidst vast granite hills, Vijayanagar rose as a sacred capital rooted in Sanatana tradition. Its temples, mandapas, and towering gopurams stood not merely as structures of stone, but as declarations of cultural strength and devotion. Hampi emerged as a center determined to safeguard dharma during an age of uncertainty." },
+    { img: "images/reflection/hampi phase 2.png",
+      text: "In its golden age, Hampi thrived as a vibrant confluence of devotion, craftsmanship, and prosperity. Sacred festivals filled its temple streets, artisans sculpted stories into granite, and markets bustled with goods from across Bharat and distant lands. The city reflected a harmonious blend of spiritual reverence and worldly achievement." },
+    { img: "images/reflection/hampi phase 3.png",
+      text: "Though time and conflict left its palaces silent and its bazaars stilled, the spirit of Vijayanagar did not fade. Its carved pillars, musical stones, and sacred shrines continue to echo the resilience of a civilization anchored in faith and culture. In the quiet grandeur of its ruins, Hampi stands as a reminder that dharma endures beyond the rise and fall of kingdoms." }
+  ]
+};
+
+function activateCard(activeCard) {
+  document.querySelectorAll(".glimpse-card")
+    .forEach(card => card.classList.remove("active"));
+  activeCard.classList.add("active");
+}
+
+
+document.querySelectorAll(".glimpse-card").forEach(card => {
+
+  const civ = card.dataset.civilization;
+  const phases = civilizationData[civ];
+  let current = 0;
+
+  const img = card.querySelector("img");
+  const text = card.querySelector(".phase-text");
+  const indicator = card.querySelector(".phase-indicator");
+
+  const prev = card.querySelector(".prev");
+  const next = card.querySelector(".next");
+
+  function update() {
+    img.style.opacity = 0;
+    text.style.opacity = 0;
+
+    setTimeout(() => {
+      img.src = phases[current].img;
+      text.textContent = phases[current].text;
+      indicator.textContent = `Phase ${current + 1} / ${phases.length}`;
+      img.style.opacity = 1;
+      text.style.opacity = 1;
+    }, 200);
+  }
+
+  prev.addEventListener("click", () => {
+    current = (current - 1 + phases.length) % phases.length;
+    activateCard(card);
+    update();
+  });
+
+  next.addEventListener("click", () => {
+    current = (current + 1) % phases.length;
+    activateCard(card);
+    update();
+  });
+
+  update();
+});
+</script>
+
+<script>
+const glimpseSection = document.querySelector(".glimpse-section");
+const glimpseCards = document.querySelectorAll(".glimpse-card");
+
+// Reveal section when scrolled into view
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      glimpseSection.classList.add("visible");
+
+      
+
+      // Activate first card once visible (only if none active)
+      if (!document.querySelector(".glimpse-card.active")) {
+        glimpseCards[0].classList.add("active");
+      }
+    }
+  });
+}, { threshold: 0.25 });
+
+revealObserver.observe(glimpseSection);
+
+// Scroll-based card activation
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      glimpseCards.forEach(card => card.classList.remove("active"));
+      entry.target.classList.add("active");
+    }
+  });
+}, { threshold: 0.6 });
+
+glimpseCards.forEach(card => cardObserver.observe(card));
+</script>
+
+<button id="backToTop" aria-label="Back to top">
+
+<svg width="55" height="55" viewBox="0 0 120 120">
+
+<circle
+id="arrowCircle"
+cx="60"
+cy="60"
+r="48"
+stroke-width="6"
+fill="none"
+/>
+
+<path
+id="arrowPath"
+d="M40 70 L60 50 L80 70"
+stroke-width="8"
+stroke-linecap="round"
+stroke-linejoin="round"
+fill="none"
+/>
+
+</svg>
+
+</button>
+
+<!-- ================= Footer Section ================= -->
+<footer class="heritage-footer fade-up">
+  <div class="footer-content">
+    <p class="footer-project">
+      Semester 4 - Software Project | Ancient Civilizations of India ©
+    </p>
+
+    <p class="footer-meta">
+      <span>Garware College of Commerce</span> · 2026
+    </p>
+  </div>
+</footer>
+
+<!-- ================= Javascript ================= -->
+<script src="script.js"></script>
+
+</body>
+</html>
