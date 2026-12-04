@@ -1,0 +1,579 @@
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 86vh;
+  background-image: url("../images/Hero1.png");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  margin-top: 10px;
+  animation: heroZoom 10s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from {
+    background-size: 100%;
+  }
+  to {
+    background-size: 110%;
+  }
+}
+
+/* dark overlay */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(56, 53, 51, 0.45);
+}
+
+.hero-overlay {
+  position: relative;
+  text-align: center;
+  max-width: 800px;
+  padding: 3rem 2rem;
+  color: #ffffff;
+}
+
+.hero-overlay::before,
+.hero-overlay::after {
+  content: "";
+  display: block;
+  height: 2px;
+  width: 100%;
+  margin: 1.5rem auto;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgb(255, 255, 255),
+    transparent
+  );
+}
+
+.hero h1 {
+  font-family: "Cinzel", sans-serif;
+  font-size: 3.8rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  animation: fadeUp 1.2s ease forwards;
+}
+
+.hero p {
+  font-family: "Libre Baskerville", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 550;
+  line-height: 1.8;
+  color: #ffffff;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 1.2s ease forwards;
+  animation-delay: 0.4s;
+  opacity: 0;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 0.8rem 2.2rem;
+  font-family: "Libre Baskerville", sans-serif;
+  font-size: 1rem;
+  color:#3b250f;
+  background: linear-gradient(#e6c27a, #c89b3c);
+  border: 2px solid #b8892e;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  position: relative;
+  cursor: pointer;
+  animation: fadeUp 1.2s ease forwards,
+             pulseGlow 2.5s ease-in-out infinite;
+  animation-delay: 0.8s, 2s;
+  opacity: 0;
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(230, 194, 122, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(230, 194, 122, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(230, 194, 122, 0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Civilization Card Section */
+.civilization-section {
+  padding: 80px 8%;
+}
+
+.section-title {
+  font-size: 36px;
+  font-family: "Cinzel", sans-serif;
+  font-weight: 450;
+  color: #5a2e1f;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  position: relative;
+}
+
+.section-title::before,
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #c7a26a,
+    transparent
+  );
+  max-width: 600px;
+}
+
+.section-subtitle {
+  max-width: 800px;
+  margin: 0 auto 50px;
+  text-align: center;
+  font-size: 18px;
+  font-family: "Libre Baskerville", sans-serif;
+  color:#5a2e1f;
+  line-height: 1.6;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.civil-card {
+  background: #ffffff;
+  border: 2px solid #c7a26a;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transform: translateY(0);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.civil-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+}
+
+.card-image {
+  overflow: hidden;
+  margin-bottom: 1.5px;
+  height: 250px;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.civil-card:hover .card-image img {
+  transform: scale(1.02);
+}
+
+.card-content {
+  background: #7b3f2c;
+  padding: 10px;
+  text-align: center;
+}
+
+.card-title {
+  font-family: "Cinzel", serif;
+  font-size: 20px;
+  color: #ffffff;
+  margin-bottom: 2px;
+  display: inline-block;
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.card-title:hover {
+  transform: translateY(-2px);
+  text-shadow: 0 6px 12px rgba(39, 39, 39, 0.7);
+}
+
+.card-subtitle {
+  font-family: "Libre Baskerville", sans-serif;
+  font-size: 12px;
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-image {
+    height: 200px;
+  }
+}
+
+/* Timeline Section */
+.timeline-section {
+  padding: 80px 5%;
+  text-align: center;
+}
+
+.timeline-title {
+  font-size: 32px;
+  font-family: "Cinzel", sans-serif;
+  font-weight: 600;
+  color: #5a2e1f;
+  margin-bottom: 50px;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.timeline-title .line {
+  flex: 1;
+  max-width: 2000px;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #c7a26a, transparent);
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 120px;
+  margin-left: 10px;
+  margin-right: 10px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #6b4a3a;
+}
+
+.timeline-item {
+  width: 22%;
+  position: relative;
+  text-align: center;
+}
+
+.timeline-link {
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.timeline-icon {
+  width: 160px;
+  margin-bottom: 35px;
+  cursor: pointer;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.timeline-item h3 {
+  font-size: 18px;
+  margin-bottom: 16px;
+  font-family: "Cinzel", serif;
+  transition: filter 0.35s ease;
+  cursor: pointer;
+}
+
+.timeline-link:hover .timeline-icon {
+  transform: translateY(-0.5px) scale(1.05);
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.25));
+}
+
+.timeline-link:hover h3 {
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 113px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background-color: #6b4a3a;
+}
+
+/* Shlok Section */
+.shlok-section {
+  position: relative;           
+  padding: 32px 0 10px;
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(92, 50, 28, 0.75),
+      rgba(150, 92, 54, 0.6),
+      rgba(92, 50, 28, 0.75)
+    ),
+    url("../images/teracotta.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  animation: fadeUp 1.2s ease-out both;
+}
+
+.top-gold-line {
+  position: absolute;
+  margin-top: 10px;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: #d4af37;
+  overflow: hidden;
+}
+
+.top-gold-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(120, 80, 40, 0.25),
+    rgba(120, 80, 40, 0.25) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+.shlok-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 100px;
+}
+
+.shlok-image {
+  flex-shrink: 0;
+}
+
+.shlok-image img {
+  width: 240px;
+  height: auto;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.8));
+}
+
+.shlok-text {
+  text-align: center;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.6;
+}
+
+.shlok-sanskrit {
+  font-size: 28px;
+  font-style: italic;
+  color: #ffffff;
+  margin-bottom: 6px;
+  text-shadow:
+    0 1px 1px rgba(0,0,0,0.65),
+    0 3px 6px rgba(0,0,0,0.55),
+    0 0 10px rgba(60,30,10,0.45);
+}
+
+.shlok-diamonds {
+  color: #d4af37;
+  font-size: 20px;
+  letter-spacing: 6px;
+  margin-bottom: 10px;
+  text-shadow:
+    0 1px 1px rgba(0,0,0,0.65),
+    0 3px 6px rgba(0,0,0,0.55),
+    0 0 10px rgba(60,30,10,0.45);
+}
+
+.shlok-english {
+  font-size: 18px;
+  font-family: "Libre Baskerville", sans-serif;
+  line-height: 1.7;
+  color: #ffffff;
+  opacity: 0.9;
+  text-shadow:
+    0 1px 1px rgba(0,0,0,0.65),
+    0 3px 6px rgba(0,0,0,0.55),
+    0 0 10px rgba(60,30,10,0.45);
+}
+
+.bottom-decor {
+  position: relative;
+  margin-top: 28px;
+  height: 4px;
+}
+
+.bottom-decor .line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: #d4af37;
+  overflow: hidden;
+}
+
+.bottom-decor .line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(120, 80, 40, 0.25),
+    rgba(120, 80, 40, 0.25) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+
+  .shlok-wrapper {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .shlok-image img {
+    width: 180px;
+  }
+
+  .shlok-sanskrit {
+    font-size: 22px;
+  }
+
+  .shlok-english {
+    font-size: 16px;
+  }
+}
+
+/* Refelction Section */
+.reflection-section {
+  width: 100%;
+  padding: 80px 20px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.section-title-row .line {
+  flex: 1;
+  max-width: 500px;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #c7a26a,
+    transparent
+  );
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  color: #5a2e1f;
+}
+
+.section-subtitle {
+  max-width: 680px;
+  margin: 0 auto 32px;
+  font-size: 18px;
+  font-family: "Libre Baskerville", sans-serif;
+  line-height: 1.7;
+  color: #5a2e1f;
+}
+
+.divider {
+  width: 100%;
+  max-width: 900px;
+  height: 2px;
+  margin: 0 auto 40px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #c7a26a,
+    transparent
+  );
+}
+
+.cta-btn {
+  display: inline-block;
+  padding: 0.8rem 2.2rem;
+  font-family: "Libre Baskerville", sans-serif;
+  font-size: 1rem;
+  color: #3b250f;
+  background: linear-gradient(#e6c27a, #c89b3c);
+  border: 2px solid #b8892e;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  animation: pulseGlow 2.5s infinite;
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(200, 155, 60, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(200, 155, 60, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 155, 60, 0);
+  }
+}

@@ -1,0 +1,824 @@
+/* HERO BASE */
+.hero {
+  position: relative;
+  height: 86vh;
+  margin-top: 10px;
+  background: url("../images/dwarka/Dwarka\ hero.png");
+  background-size: cover;
+  background-position: center;
+  padding: 2rem;
+  overflow: hidden;
+  animation: heroZoom 10s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from {
+    background-size: 100%;
+  }
+  to {
+    background-size: 110%;
+  }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(120, 70, 30, 0.45) 0%,
+    rgba(180, 120, 60, 0.25) 50%,
+    rgba(255, 200, 150, 0.08) 100%
+  );
+  z-index: 2;
+}
+
+/* CONTENT (GRID FROM START) */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 2rem 6rem 5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  transition: grid-template-columns 0.8s ease;
+}
+
+/* TEXT BLOCK */
+.hero-text {
+  max-width: 700px;
+  text-align: center;
+  color: #5a2e1f;
+
+  transform: translateY(-20px) scale(1); 
+  transition: transform 3s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #3b250f;
+}
+
+.expanded-text {
+  margin-top: 1.6rem;
+  font-size: 1rem;
+  font-family: "Libre Baskerville", sans-serif;
+  font-weight: 550;
+  line-height: 1.6;
+  color: #3b250f;
+
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.6s ease 0.4s,
+              transform 0.6s ease 0.4s;
+}
+
+/* =========================
+   IMAGE BLOCK
+========================= */
+.hero-media {
+  margin-top: 3.25rem;
+  margin-right: 5.25rem;
+
+  transform: translate(0, 0) scale(1);
+  transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+/* =========================
+   SLIDER CONTAINER
+========================= */
+.slider {
+  position: relative;
+  width: 50%;
+  height: 70vh;
+
+  overflow: hidden;
+}
+
+/* =========================
+   STACK IMAGES ON TOP
+========================= */
+.slider img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+}
+
+
+/* =========================
+   EXPLORE STATE
+========================= */
+.hero.explore .hero-content {
+  grid-template-columns: 50% 50%;  /* Expand to 2 columns */
+}
+
+.hero.explore .hero-text {
+  transform: translateY(80px);
+}
+
+.hero.explore .hero-media {
+  transform: translate(22vw, -80px);
+}
+
+.hero.explore .expanded-text {
+  opacity: 1;
+  color:#ffffff;
+  transform: translateY(0);
+}
+
+.hero.explore .hero-text h1 {
+  font-size: 2.4rem;
+}
+
+.hero.explore .subtitle {
+  font-size: 1rem;
+  color:aliceblue;
+  font-weight: 600;
+}
+
+.hero.explore .expanded-text {
+  font-size: 1rem;
+}
+
+
+/* =========================
+   HINT
+========================= */
+.hint {
+  position: absolute;
+  bottom: 20px;     
+  width: 100%;
+  text-align: center;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 900;
+  font-family: "Cinzel", sans-serif;
+  z-index: 2;
+
+  pointer-events: none; 
+}
+
+/* =========================
+   MOBILE SAFE MODE
+========================= */
+@media (max-width: 768px) {
+  .hint {
+    display: none;
+  }
+  .hero-content {
+    padding: 2rem;
+    grid-template-columns: 1fr !important;
+  }
+
+  .hero-text,
+  .hero-media {
+    transform: none !important;
+    text-align: center;
+  }
+}
+
+.main-title {
+    text-align: center;
+    padding: 50px 0;
+    font-family: 'Cinzel', sans-serif;
+    font-size: 35px;
+    letter-spacing: 2px;
+    color:#5a2e1f;
+}
+
+/* Timeline Layout */
+
+.timeline {
+    width: 85%;
+    margin: auto;
+    position: relative;
+    padding-bottom: 60px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 3.5px;
+    height: 95%;
+    background: linear-gradient(to bottom, #caa85a, #a67c2d);
+    transform: translateX(-50%);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 40px;
+    font-family: 'Cinzel', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    color:#5a2e1f ;
+    text-align: center;
+}
+
+.section-title::before,
+.section-title::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    margin: 0 20px;
+    background: linear-gradient(to right, transparent, #caa85a);
+}
+
+.section-title::after {
+    background: linear-gradient(to left, transparent, #caa85a);
+}
+
+.section-description {
+    font-size: 16px;
+    font-family: "Libre Baskerville", sans-serif;
+    font-weight: 400;
+    color:#5a2e1f;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 1fr 120px 1fr;
+    align-items: center;
+    margin: 80px 0;
+}
+
+/* Left Text */
+
+.text {
+    text-align: center;
+    padding-right: 130px;
+}
+
+.text h2 {
+    font-family: 'Cinzel', sans-serif;
+    color:#5a2e1f;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.text p {
+    font-size: 17px;
+    font-family: "Libre Baskerville", sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    text-align: justify;
+    color:#5a2e1f;
+}
+
+/* Marker */
+.marker {
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: auto;
+    width: 100px;
+    padding-left: 22px;
+}
+
+/* Right Image */
+.image {
+    padding-left: 150px;
+    animation: heroZoom 10s ease-in-out infinite alternate;
+}
+
+.image img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 6px solid #caa85a;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: transform 0.4s ease;
+    animation: heroZoom 10s ease-in-out infinite alternate;
+}
+
+.image img:hover {
+    transform: scale(1.03);
+}
+
+@keyframes heroZoom {
+  from {
+    background-size: 100%;
+  }
+  to {
+    background-size: 110%;
+  }
+}
+
+/* Shlok Section */
+.shlok-section {
+  position: relative;           
+  padding: 32px 0 10px;
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(92, 50, 28, 0.75),
+      rgba(150, 92, 54, 0.6),
+      rgba(92, 50, 28, 0.75)
+    ),
+    url("../images/teracotta.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  animation: fadeUp 1.2s ease-out both;
+}
+
+.top-gold-line {
+  position: absolute;
+  margin-top: 10px;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: #d4af37;
+  overflow: hidden;
+}
+
+.top-gold-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(120, 80, 40, 0.25),
+    rgba(120, 80, 40, 0.25) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+.shlok-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 100px;
+}
+
+.shlok-image {
+  flex-shrink: 0;
+}
+
+.shlok-image img {
+  width: 240px;
+  height: auto;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.8));
+}
+
+.shlok-text {
+  text-align: center;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.6;
+}
+
+.shlok-sanskrit {
+  font-size: 20.85px;
+  font-style: italic;
+  color: #ffffff;
+  margin-bottom: 6px;
+  text-shadow:
+    0 1px 1px rgba(0,0,0,0.65),
+    0 3px 6px rgba(0,0,0,0.55),
+    0 0 10px rgba(60,30,10,0.45);
+}
+
+.shlok-diamonds {
+  color: #d4af37;
+  font-size: 20px;
+  letter-spacing: 6px;
+  margin-bottom: 10px;
+  text-shadow:
+    0 1px 1px rgba(0,0,0,0.65),
+    0 3px 6px rgba(0,0,0,0.55),
+    0 0 10px rgba(60,30,10,0.45);
+}
+
+.shlok-english {
+  font-size: 18px;
+  font-family: "Libre Baskerville", sans-serif;
+  line-height: 1.7;
+  color: #ffffff;
+  opacity: 0.9;
+  text-shadow:
+    0 1px 1px rgba(0,0,0,0.65),
+    0 3px 6px rgba(0,0,0,0.55),
+    0 0 10px rgba(60,30,10,0.45);
+}
+
+.bottom-decor {
+  position: relative;
+  margin-top: 28px;
+  height: 4px;
+}
+
+.bottom-decor .line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: #d4af37;
+  overflow: hidden;
+}
+
+.bottom-decor .line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(120, 80, 40, 0.25),
+    rgba(120, 80, 40, 0.25) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+
+  .shlok-wrapper {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .shlok-image img {
+    width: 180px;
+  }
+
+  .shlok-sanskrit {
+    font-size: 22px;
+  }
+
+  .shlok-english {
+    font-size: 16px;
+  }
+}
+
+/* Section */
+.discover-section {
+    padding: 80px 5%;
+    text-align: center;
+}
+
+.discover-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    font-size: 28px;
+    color: #5a2e1f;
+    font-family: "Cinzel", sans-serif;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 40px;
+}
+
+.discover-title::before,
+.discover-title::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    max-width: 900px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #C9A14A,
+        transparent
+    );
+}
+
+/* Frame */
+.underwater-frame {
+    position: relative;
+    height: 75vh;
+    border-radius: 18px;
+    overflow: hidden;
+    background: url("../images/dwarka/Underwater.png") center/cover no-repeat;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+}
+
+/* ================= Underwater Frame Reveal ================= */
+
+/* Reveal container */
+.underwater-reveal {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Intro bubbles */
+.bubble-intro {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.bubble-intro span {
+    position: absolute;
+    bottom: -40px;
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border-radius: 50%;
+    opacity: 0;
+    animation: introBubble 1.6s ease forwards;
+}
+
+/* Random positions + delays */
+.bubble-intro span:nth-child(1){left:10%; animation-delay:0s;}
+.bubble-intro span:nth-child(2){left:18%; animation-delay:0.1s;}
+.bubble-intro span:nth-child(3){left:26%; animation-delay:0.2s;}
+.bubble-intro span:nth-child(4){left:36%; animation-delay:0.05s;}
+.bubble-intro span:nth-child(5){left:46%; animation-delay:0.15s;}
+.bubble-intro span:nth-child(6){left:56%; animation-delay:0.25s;}
+.bubble-intro span:nth-child(7){left:66%; animation-delay:0.1s;}
+.bubble-intro span:nth-child(8){left:76%; animation-delay:0.2s;}
+.bubble-intro span:nth-child(9){left:86%; animation-delay:0.05s;}
+.bubble-intro span:nth-child(10){left:30%; animation-delay:0.15s;}
+.bubble-intro span:nth-child(11){left:60%; animation-delay:0.18s;}
+.bubble-intro span:nth-child(12){left:80%; animation-delay:0.22s;}
+
+/* Bubble animation */
+@keyframes introBubble {
+    0% { transform: translateY(0) scale(0.6); opacity:0; }
+    30% { opacity:1; }
+    100% { transform: translateY(-220px) scale(1.3); opacity:0; }
+}
+
+/* Frame rise animation */
+.underwater-frame {
+    transform: translateY(120px) scale(0.9);
+    opacity: 0;
+    animation: frameRise 1.8s ease forwards;
+    animation-delay: 1.2s; /* wait for some bubbles first */
+}
+
+@keyframes frameRise {
+    0% { transform: translateY(150px) scale(0.85); opacity:0; filter:blur(6px);}
+    60% { transform: translateY(20px) scale(0.96); opacity:0.7; filter:blur(2px);}
+    100% { transform: translateY(0) scale(1); opacity:1; filter:blur(0);}
+}
+
+/* Optional: Make sure normal overlays/particles render above bubbles during animation */
+.overlay { z-index: 1; }
+.sun-rays { z-index: 2; }
+.particles { z-index: 3; }
+.underwater-content { z-index: 4; }
+
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 10, 25, 0.65);
+    pointer-events: none;
+    z-index: 1;
+    transition: background 0.1s linear;
+}
+
+/* 🌅 Sunrise light rays underwater */
+
+.sun-rays{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+/* Light beam */
+.sun-rays span{
+    position:absolute;
+    top:-40%;
+    width:120px;
+    height:200%;
+    background:linear-gradient(
+        to bottom,
+        rgba(255,220,160,0.45),
+        rgba(255,210,140,0.25),
+        rgba(255,200,120,0.1),
+        transparent
+    );
+
+    transform:rotate(15deg);
+    filter:blur(10px);
+    animation:rayMove 8s ease-in-out infinite alternate;
+}
+
+/* Different beam positions */
+.sun-rays span:nth-child(1){left:10%; animation-duration:7s;}
+.sun-rays span:nth-child(2){left:35%; animation-duration:9s;}
+.sun-rays span:nth-child(3){left:60%; animation-duration:8s;}
+.sun-rays span:nth-child(4){left:80%; animation-duration:10s;}
+
+@keyframes rayMove{
+
+    0%{
+        transform:translateY(0) rotate(15deg);
+        opacity:0.4;
+    }
+
+    100%{
+        transform:translateY(40px) rotate(15deg);
+        opacity:0.7;
+    }
+
+}
+
+/* Floating particles */
+.particles {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+}
+
+.particles span {
+    position: absolute;
+    bottom: -20px;
+    width: 6px;
+    height: 6px;
+    background: #ffffff;
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+}
+
+.particles span:nth-child(1){left:10%;animation-duration:18s;}
+.particles span:nth-child(2){left:25%;animation-duration:14s;width:8px;height:8px;}
+.particles span:nth-child(3){left:40%;animation-duration:20s;}
+.particles span:nth-child(4){left:55%;animation-duration:16s;}
+.particles span:nth-child(5){left:70%;animation-duration:22s;width:7px;height:7px;}
+.particles span:nth-child(6){left:85%;animation-duration:17s;}
+.particles span:nth-child(7){left:35%;animation-duration:19s;}
+.particles span:nth-child(8){left:60%;animation-duration:15s;}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    100% { transform: translateY(-100vh) translateX(30px); opacity: 0; }
+}
+
+/* 🌊 WATER SURFACE REVEAL */
+
+.water-reveal{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:4;
+}
+
+/* Wave shape */
+
+.wave{
+    position:absolute;
+    left:-50%;
+    width:200%;
+    height:60%;
+    bottom:0;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0,110,200,0.8) 0%,
+        rgba(0,90,170,0.6) 40%,
+        rgba(0,70,140,0.3) 70%,
+        transparent 100%
+    );
+
+    border-radius:45%;
+}
+
+/* wave layers */
+.wave1{
+    animation: waveRise 2.5s ease forwards;
+}
+
+.wave2{
+    opacity:0.8;
+    animation: waveRise 3s ease forwards;
+}
+
+/* animation */
+@keyframes waveRise{
+
+    0%{
+        transform:translateY(100%);
+    }
+
+    50%{
+        transform:translateY(30%);
+    }
+
+    100%{
+        transform:translateY(-120%);
+        opacity:0;
+    }
+
+}
+
+.underwater-content {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 170px;
+}
+
+/* Smooth movement */
+
+.top-text,
+.mid-text,
+.dwarka-big {
+    transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+                font-size 0.9s ease,
+                opacity 0.6s ease;
+}
+
+/* Default state */
+.top-text {
+    font-size: 18px;
+    font-family: "Cinzel", sans-serif;
+    font-weight: 600;
+    opacity: 0.1;
+}
+
+.mid-text {
+    font-size: 18px;
+    font-family: "Cinzel", sans-serif;
+    font-weight: 600;
+    opacity: 0.1;
+}
+
+.dwarka-big {
+    font-size: 50px;
+    letter-spacing: 2px;
+    opacity: 0.1;
+}
+
+/* On Hover – Smooth Slide Movement */
+.underwater-frame.active .top-text {
+    transform: translateY(240px);  /* moves down */
+    opacity: 1;
+    color:#3b250f;
+    font-family: "Libre Baskerville", sans-serif;
+    font-weight: 200;
+}
+
+.underwater-frame.active .mid-text {
+    transform: translateY(65px);  /* moves down */
+    opacity: 1;
+    color:#3b250f;
+    font-family: "Libre Baskerville", sans-serif;
+    font-weight: 200;
+}
+
+.underwater-frame.active .dwarka-big {
+    transform: translateY(-270px); /* moves upward */
+    font-size: 40px;
+    color:#3b250f;
+    opacity: 1;
+}
